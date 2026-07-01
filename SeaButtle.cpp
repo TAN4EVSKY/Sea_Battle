@@ -31,3 +31,23 @@ char playerBoard[SIZE][SIZE];
 char computerBoard[SIZE][SIZE];
 char displayComputer[SIZE][SIZE];
 char displayPlayer[SIZE][SIZE];
+
+void initializeBoards() {
+    __asm {
+        mov ecx, SIZE* SIZE
+        lea esi, playerBoard
+        lea edi, computerBoard
+        lea ebx, displayComputer
+        lea edx, displayPlayer
+        init_loop :
+        mov byte ptr[esi], '.'
+            mov byte ptr[edi], '.'
+            mov byte ptr[ebx], '.'
+            mov byte ptr[edx], '.'
+            inc esi
+            inc edi
+            inc ebx
+            inc edx
+            loop init_loop
+    }
+}
