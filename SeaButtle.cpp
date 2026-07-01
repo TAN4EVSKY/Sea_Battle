@@ -51,3 +51,16 @@ void initializeBoards() {
             loop init_loop
     }
 }
+
+void printBoard(char board[SIZE][SIZE]) {
+    printf("   ");
+    for (int i = 0; i < SIZE; i++) printf("%2d ", i);
+    printf("\n");
+    for (int i = 0; i < SIZE; i++) {
+        printf("%2d ", i);
+        for (int j = 0; j < SIZE; j++) {
+            printf("%2c ", board[i][j]);
+        }
+        printf("\n");
+    }
+}
