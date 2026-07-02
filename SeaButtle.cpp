@@ -64,3 +64,36 @@ void printBoard(char board[SIZE][SIZE]) {
         printf("\n");
     }
 }
+int canPlaceShip(char board[SIZE][SIZE], int x, int y, int size, int direction) {
+    if (direction == 0) {
+        if (y + size > SIZE) return 0;
+        for (int i = 0; i < size; i++) {
+            if (board[x][y + i] != '.') return 0;
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dy = -1; dy <= 1; dy++) {
+                    int nx = x + dx;
+                    int ny = y + i + dy;
+                    if (nx >= 0 && nx < SIZE && ny >= 0 && ny < SIZE) {
+                        if (board[nx][ny] == 'S') return 0;
+                    }
+                }
+            }
+        }
+    }
+    else {
+        if (x + size > SIZE) return 0;
+        for (int i = 0; i < size; i++) {
+            if (board[x + i][y] != '.') return 0;
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dy = -1; dy <= 1; dy++) {
+                    int nx = x + i + dx;
+                    int ny = y + dy;
+                    if (nx >= 0 && nx < SIZE && ny >= 0 && ny < SIZE) {
+                        if (board[nx][ny] == 'S') return 0;
+                    }
+                }
+            }
+        }
+    }
+    return 1;
+}
