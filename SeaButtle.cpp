@@ -97,3 +97,28 @@ int canPlaceShip(char board[SIZE][SIZE], int x, int y, int size, int direction) 
     }
     return 1;
 }
+
+void placeShip(char board[SIZE][SIZE], int size) {
+    int x, y, direction;
+    int attempts = 0;
+    int maxAttempts = 100;
+    while (attempts < maxAttempts) {
+        x = rand() % SIZE;
+        y = rand() % SIZE;
+        direction = rand() % 2;
+        if (canPlaceShip(board, x, y, size, direction)) {
+            if (direction == 0) {
+                for (int i = 0; i < size; i++) {
+                    board[x][y + i] = 'S';
+                }
+            }
+            else {
+                for (int i = 0; i < size; i++) {
+                    board[x + i][y] = 'S';
+                }
+            }
+            return;
+        }
+        attempts++;
+    }
+}
