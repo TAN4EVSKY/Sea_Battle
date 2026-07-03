@@ -122,3 +122,10 @@ void placeShip(char board[SIZE][SIZE], int size) {
         attempts++;
     }
 }
+void placeAllShips(char board[SIZE][SIZE]) {
+    for (int i = 0; i < sizeof(shipTypes) / sizeof(shipTypes[0]); i++) {
+        for (int j = 0; j < shipTypes[i].count; j++) {
+            placeShip(board, shipTypes[i].size);
+        }
+    }
+}
