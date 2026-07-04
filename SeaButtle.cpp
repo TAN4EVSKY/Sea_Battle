@@ -150,3 +150,9 @@ int attack(char board[SIZE][SIZE], char display[SIZE][SIZE], int x, int y) {
         return 0;
     }
 }
+int allShipsSunk(char board[SIZE][SIZE]) {
+    for (int i = 0; i < SIZE; i++)
+        for (int j = 0; j < SIZE; j++)
+            if (board[i][j] == 'S') return 0;
+    return 1;
+}
