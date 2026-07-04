@@ -129,3 +129,24 @@ void placeAllShips(char board[SIZE][SIZE]) {
         }
     }
 }
+int attack(char board[SIZE][SIZE], char display[SIZE][SIZE], int x, int y) {
+    if (x < 0 || x >= SIZE || y < 0 || y >= SIZE) {
+        printf("Wrong coordinates!\n");
+        return 0;
+    }
+    if (board[x][y] == 'S') {
+        display[x][y] = 'X';
+        board[x][y] = 'X';
+        printf("Hit!\n");
+        return 1;
+    }
+    else if (board[x][y] == '.') {
+        display[x][y] = '*';
+        printf("Miss!\n");
+        return 0;
+    }
+    else {
+        printf("You have already shot there.\n");
+        return 0;
+    }
+}
