@@ -156,3 +156,23 @@ int allShipsSunk(char board[SIZE][SIZE]) {
             if (board[i][j] == 'S') return 0;
     return 1;
 }
+void computerTurn() {
+    int x, y;
+    printf("Computers turn...\n");
+    while (1) {
+        x = rand() % SIZE;
+        y = rand() % SIZE;
+        if (displayPlayer[x][y] == '.') {
+            if (playerBoard[x][y] == 'S') {
+                printf("Computer successfully hits your ship on coordinates (%d, %d)!\n", x, y);
+                displayPlayer[x][y] = 'X';
+                playerBoard[x][y] = 'X';
+            }
+            else {
+                printf("Computer has missed while attacking (%d, %d).\n", x, y);
+                displayPlayer[x][y] = '*';
+            }
+            break;
+        }
+    }
+}
