@@ -176,3 +176,23 @@ void computerTurn() {
         }
     }
 }
+void saveLeader() {
+    FILE* file;
+    fopen_s(&file, LEADERBOARD_FILE, "a+");
+    if (file == NULL) {
+        printf("Error!.\n");
+        return;
+    }
+    char name[MAX_NAME_LENGTH];
+    printf("Please write your name for the Leaderboard!: ");
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+    fgets(name, MAX_NAME_LENGTH, stdin);
+    name[strcspn(name, "\n")] = '\0';
+    if (strlen(name) == 0) {
+        strcpy_s(name, _countof(name), "Anonymous");
+    }
+    time_t now = time(NULL);
+    fprintf(file, "%s %ld\n", name, now);
+    fclose(file);
+}
