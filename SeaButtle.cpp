@@ -196,3 +196,29 @@ void saveLeader() {
     fprintf(file, "%s %ld\n", name, now);
     fclose(file);
 }
+void showLeaders() {
+    FILE* file;
+    fopen_s(&file, LEADERBOARD_FILE, "rb");
+    if (file == NULL) {
+        printf("\nFor now the Leaderboard is empty.\n");
+        return;
+    }
+    printf("\n=== Leaderboard ===\n");
+    printf("Player\t\tDate of victory\n");
+    printf("----------------------------\n");
+    char line[256];
+    while (fgets(line, sizeof(line), file) != NULL) {
+        char* space = strchr(line, ' ');
+        if (space == NULL) continue;
+        *space = '\0';
+        char* name = line;
+        time_t date = atol(space + 1);
+        char dateStr[50];
+        struct tm timeinfo;
+        localtime_s(&timeinfo, &date);
+        strftime(dateStr, sizeof(dateStr), "%d.%m.%Y %H:%M", &timeinfo);
+        printf("%-15s\t%s\n", name, dateStr);
+    }
+    fclose(file);
+    printf("============================\n\n");
+}
