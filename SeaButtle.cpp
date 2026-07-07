@@ -222,3 +222,88 @@ void showLeaders() {
     fclose(file);
     printf("============================\n\n");
 }
+void startGame() {
+    initializeBoards();
+    placeAllShips(playerBoard);
+    placeAllShips(computerBoard);
+    printf("The game has started! Board size is %dx%d. Everyone has several ships of different sizes.\n", SIZE, SIZE);
+    int x, y;
+    char inputX[10], inputY[10];
+    int k;
+    while (1) {
+        printf("\nYour board (for PC: X - hit, * - miss ):\n");
+        printBoard(displayPlayer);
+        printf("\nOpponent's board (X - hit, * - miss):\n");
+        printBoard(displayComputer);
+        printf("\nIt's your turn. Write coordinates to attack  y x: ");
+        k = scanf_s("%9s", inputX, (unsigned)_countof(inputX));
+        k = k + scanf_s("%9s", inputY, (unsigned)_countof(inputY));
+        if (k != 2) {
+            while (getchar() != '\n');
+            continue;
+        }
+        int isNumber = 1;
+        for (int i = 0; inputX[i] != '\0'; i++) {
+            if (!isdigit(inputX[i])) {
+                isNumber = 0;
+                break;
+            }
+        }
+        for (int i = 0; inputY[i] != '\0'; i++) {
+            if (!isdigit(inputY[i])) {
+                isNumber = 0;
+                break;
+            }
+        }
+        if (!isNumber) {
+            printf("Wrong coordinates! Please enter numbers only.\n");
+            continue;
+        }
+        x = atoi(inputX);
+        y = atoi(inputY);
+        attack(computerBoard, displayComputer, x, y);
+        if (allShipsSunk(computerBoard)) {
+            printf("\nYour board (for PC: X - hit, * - miss ):\n");
+            printBoard(displayPlayer);
+            printf("\nOpponent's board (X - hit, * - miss):\n");
+            printBoard(displayComputer);
+            printf("\nYou have won!\n");
+            saveLeader();
+            break;
+        }
+        computerTurn();
+        if (allShipsSunk(playerBoard)) {
+            printf("\nYour board (for PC: X - hit, * - miss ):\n");
+            printBoard(displayPlayer);
+            printf("\nOpponent's board (X - hit, * - miss):\n");
+            printBoard(displayComputer);
+            printf("\nComputer has won.\n");
+            break;
+        }
+    }
+}
+
+void showMenu() {
+    int choice;
+    do {
+        printf("\n=== SEA BATTLE ===\n");
+        printf("1. Start the game\n");
+        printf("2. Leaderboard\n");
+        printf("3. Exit\n");
+        printf("Choose the option from the menu: ");
+        scanf_s("%d", &choice);
+        switch (choice) {
+        case 1:
+            startGame();
+            break;
+        case 2:
+            showLeaders();
+            break;
+        case 3:
+            printf("Exiting the game...\n");
+            break;
+        default:
+            printf("Wrong number. Try again.\n");
+        }
+    } while (choice != 3);
+}
