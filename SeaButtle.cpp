@@ -307,3 +307,8 @@ void showMenu() {
         }
     } while (choice != 3);
 }
+int main() {
+    srand((unsigned int)time(NULL));
+    showMenu();
+    return 0;
+}
